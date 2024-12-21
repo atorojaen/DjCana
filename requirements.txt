@@ -1,0 +1,6 @@
+discord.py
+yt-dlp
+spotipy
+asyncio
+python-dotenv
+PyNaCl
