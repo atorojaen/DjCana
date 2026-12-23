@@ -1,6 +1,6 @@
-discord.py
-yt-dlp
-spotipy
-asyncio
-python-dotenv
-PyNaCl
+discord.py[voice]>=2.7.1,<3
+# davey 0.2 deja el bot mudo con discord.py 2.7.1 (Rapptz/discord.py#10548).
+davey>=0.1.5,<0.2
+yt-dlp[default]>=2026.12.12
+spotipy>=2.26,<3
+python-dotenv>=1.2,<2
