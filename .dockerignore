@@ -1,0 +1,4 @@
+*
+!requirements.txt
+!djcana/**
+**/__pycache__

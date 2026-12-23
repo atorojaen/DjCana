@@ -1,23 +1,23 @@
-# Usa una imagen base de Python
-FROM python:3.11-slim
+FROM python:3.12-slim
 
-# Actualiza e instala dependencias del sistema necesarias
-RUN apt update && apt install -y \
-    ffmpeg \
-    gcc \
-    libnacl-dev \
-    libffi-dev \
-    python3-dev \
-    && apt clean
+# FFmpeg para el audio; libopus lo usa discord.py
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ffmpeg libopus0 \
+    && rm -rf /var/lib/apt/lists/*
 
-# Establece el directorio de trabajo
+# yt-dlp necesita un intérprete de JavaScript para YouTube
+COPY --from=denoland/deno:bin /deno /usr/local/bin/deno
+
 WORKDIR /app
 
-# Copia los archivos del proyecto al contenedor
-COPY . .
-
-# Instala las dependencias de Python
+COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Comando para iniciar la aplicación
-CMD ["python", "djCana.py"]
+COPY djcana ./djcana
+
+# Aquí se guardan los audios que añadáis
+RUN useradd --create-home bot && mkdir data && chown bot data
+USER bot
+
+ENV PYTHONUNBUFFERED=1
+CMD ["python", "-m", "djcana"]
