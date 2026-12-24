@@ -39,7 +39,7 @@ class Music(commands.Cog):
         if await self.ensure_player(ctx):
             await ctx.send("¡Conectado!")
 
-    @commands.hybrid_command(aliases=["p"], help="Reproduce un enlace o busca en YouTube")
+    @commands.hybrid_command(aliases=["p"], help="Reproduce un enlace o busca en SoundCloud")
     @app_commands.rename(query="cancion")
     @app_commands.describe(query="Nombre de la canción o enlace")
     async def play(self, ctx: commands.Context, *, query: str) -> None:

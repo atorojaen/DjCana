@@ -1,5 +1,4 @@
 import asyncio
-import time
 from collections import deque
 from types import SimpleNamespace
 
@@ -10,7 +9,7 @@ from djcana.config import ConfigError, load_config
 from djcana.music.buffer import Buffered
 from djcana.music.clips import ClipStore
 from djcana.music.player import GuildPlayer, Interruptible
-from djcana.music.sources import classify, seconds_until_available
+from djcana.music.sources import classify, rank, Resolver
 from djcana.music.spotify import parse_spotify_link
 from djcana.music.track import SourceError, Track
 
@@ -29,9 +28,7 @@ def test_config_defaults():
     "query, kind",
     [
         ("imagine dragons believer", "search"),
-        ("https://youtu.be/abc", "url"),
-        ("https://www.youtube.com/watch?v=abc&list=xyz", "url"),
-        ("https://www.youtube.com/playlist?list=xyz", "playlist"),
+        ("https://soundcloud.com/artista/cancion", "url"),
         ("https://open.spotify.com/intl-es/track/abc123", "spotify"),
     ],
 )
@@ -40,7 +37,7 @@ def test_classify(query, kind):
 
 
 @pytest.mark.parametrize(
-    "url", ["http://169.254.169.254/latest", "http://localhost:8000", "https://youtube.com.evil.test/x"]
+    "url", ["http://169.254.169.254/latest", "http://localhost:8000", "https://soundcloud.com.evil.test/x", "https://youtu.be/abc"]
 )
 def test_classify_rejects_other_hosts(url):
     with pytest.raises(SourceError):
@@ -176,12 +173,12 @@ def test_queue_can_be_reordered():
 
 def test_clip_store_saves_and_validates(tmp_path):
     store = ClipStore(tmp_path / "lqsa.json")
-    store.add("  Mi   Audio ", "https://youtu.be/abc", 3, 5)
+    store.add("  Mi   Audio ", "https://soundcloud.com/a/b", 3, 5)
     assert ClipStore(tmp_path / "lqsa.json").track("mi audio").start == 3
     with pytest.raises(SourceError):
         store.add("x", "http://localhost/x", 0, 5)
     with pytest.raises(SourceError):
-        store.add("x", "https://youtu.be/abc", 0, 500)
+        store.add("x", "https://soundcloud.com/a/b", 0, 500)
 
 
 def test_player_goes_back_to_previous_song():
@@ -229,11 +226,16 @@ def test_panel_has_playback_controls():
     asyncio.run(scenario())
 
 
-def test_waits_until_youtube_serves_the_audio():
-    assert seconds_until_available({}) == 0
-    assert seconds_until_available({"available_at": time.time() - 10}) == 0
-    assert 5 < seconds_until_available({"available_at": time.time() + 5}) <= 5.5
-    assert seconds_until_available({"available_at": time.time() + 999}) == 30
+def test_search_skips_previews_and_prefers_the_original():
+    def entry(title, duration, format_id="hls_aac_160k"):
+        return {"title": title, "duration": duration, "formats": [{"format_id": format_id}]}
+
+    preview = entry("Gasolina Daddy Yankee", 30, "hls_mp3_preview")
+    remix = entry("Daddy Yankee Gasolina (Remix)", 200)
+    original = entry("Daddy Yankee - Gasolina", 214)
+    other = entry("Otra cosa", 200)
+    assert rank([preview, remix, other, original, None], "gasolina daddy yankee") == [original, remix, other]
+    assert rank([original, remix], "gasolina daddy yankee remix")[0] == remix
 
 
 def test_next_song_is_prepared_while_the_current_one_plays():
@@ -264,3 +266,14 @@ def test_next_song_is_prepared_while_the_current_one_plays():
         player.close()
 
     asyncio.run(scenario())
+
+
+def test_clip_from_disk(tmp_path):
+    (tmp_path / "lqsa.json").write_text('{"hola": {"file": "hola.opus", "start": 0, "duration": 2}}')
+    store = ClipStore(tmp_path / "lqsa.json")
+    with pytest.raises(SourceError):
+        store.track("hola")
+    (tmp_path / "clips").mkdir()
+    (tmp_path / "clips" / "hola.opus").write_bytes(b"x")
+    track = store.track("hola")
+    assert track.local and asyncio.run(Resolver().stream_url(track)) == track.query

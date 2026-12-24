@@ -27,7 +27,13 @@ class ClipStore:
             if not matches:
                 raise SourceError("No tengo ningún audio con ese nombre. Mira `/lqsa_lista`.")
             name, clip = matches[0], self.clips[matches[0]]
-        return Track(f"🎭 {name.strip().lower()}", clip["url"], clip["start"], clip["duration"])
+        title = f"🎭 {name.strip().lower()}"
+        if "file" not in clip:
+            return Track(title, clip["url"], clip["start"], clip["duration"])
+        path = self.path.parent / "clips" / clip["file"]
+        if not path.is_file():
+            raise SourceError(f"Falta el fichero del audio: {clip['file']}")
+        return Track(title, str(path), clip["start"], clip["duration"], local=True)
 
     def add(self, name: str, url: str, start: float, duration: float) -> str:
         name = " ".join(name.lower().split())
@@ -35,7 +41,7 @@ class ClipStore:
             raise SourceError("El nombre debe tener entre 1 y 50 caracteres.")
         url = url.strip().strip("<>")
         if classify(url) != "url":
-            raise SourceError("Necesito el enlace de un vídeo de YouTube o SoundCloud.")
+            raise SourceError("Necesito el enlace de un audio de SoundCloud.")
         if not (start >= 0 and 1 <= duration <= MAX_SECONDS):
             raise SourceError(f"El inicio no puede ser negativo y la duración va de 1 a {MAX_SECONDS} segundos.")
         self.clips[name] = {"url": url, "start": start, "duration": duration}

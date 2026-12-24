@@ -1,62 +1,137 @@
 {
-  "mayorista no limpio pescado": {
-    "url": "https://www.youtube.com/watch?v=NF60QoPTo1A",
+  "presidente": {
+    "file": "presidente.opus",
+    "start": 0,
+    "duration": 6
+  },
+  "ay gregoria": {
+    "file": "ay-gregoria.opus",
+    "start": 0,
+    "duration": 4
+  },
+  "salami filipino": {
+    "file": "salami-filipino.opus",
+    "start": 0,
+    "duration": 10
+  },
+  "una piña": {
+    "file": "una-pina.opus",
+    "start": 0,
+    "duration": 3
+  },
+  "voltios": {
+    "file": "voltios.opus",
     "start": 0,
     "duration": 5
   },
-  "como te gusta el poder": {
-    "url": "https://www.youtube.com/watch?v=28lgnBfi4BA",
+  "darme cuenta": {
+    "file": "darme-cuenta.opus",
+    "start": 0,
+    "duration": 5
+  },
+  "calienta la perra": {
+    "file": "calienta-la-perra.opus",
+    "start": 0,
+    "duration": 4
+  },
+  "de fiesta": {
+    "file": "de-fiesta.opus",
+    "start": 0,
+    "duration": 2
+  },
+  "mente fria": {
+    "file": "mente-fria.opus",
+    "start": 0,
+    "duration": 2
+  },
+  "sangre fria": {
+    "file": "sangre-fria.opus",
+    "start": 0,
+    "duration": 5
+  },
+  "helicoptero": {
+    "file": "helicoptero.opus",
     "start": 0,
     "duration": 6
   },
-  "salami rin rin": {
-    "url": "https://www.youtube.com/watch?v=NeybDl7W94c",
+  "leones": {
+    "file": "leones.opus",
+    "start": 0,
+    "duration": 6
+  },
+  "el cajon": {
+    "file": "el-cajon.opus",
     "start": 0,
     "duration": 10
   },
-  "merengue merengue": {
-    "url": "https://www.youtube.com/watch?v=D5zCpQU6WOE",
+  "fornicacion": {
+    "file": "fornicacion.opus",
     "start": 0,
-    "duration": 10
+    "duration": 5
   },
-  "pinchito for you": {
-    "url": "https://www.youtube.com/watch?v=gwIMj46-rgI",
+  "huevon": {
+    "file": "huevon.opus",
     "start": 0,
-    "duration": 18
+    "duration": 2
   },
-  "pinchito fallido": {
-    "url": "https://www.youtube.com/watch?v=U-3pYRfa8ck",
+  "picaro de playa": {
+    "file": "picaro-de-playa.opus",
+    "start": 0,
+    "duration": 2
+  },
+  "empotrador": {
+    "file": "empotrador.opus",
     "start": 0,
     "duration": 20
   },
-  "aqui no huele raro": {
-    "url": "https://www.youtube.com/watch?v=JstZYPc4_Ow",
+  "socorrista": {
+    "file": "socorrista.opus",
+    "start": 0,
+    "duration": 7
+  },
+  "mayorista": {
+    "file": "mayorista.opus",
+    "start": 0,
+    "duration": 3
+  },
+  "pedalos": {
+    "file": "pedalos.opus",
     "start": 0,
     "duration": 9
   },
-  "que racistas sois": {
-    "url": "https://www.youtube.com/watch?v=6cz-_tnR2uk",
+  "fina": {
+    "file": "fina.opus",
     "start": 0,
-    "duration": 15
+    "duration": 2
   },
-  "marca de espejos": {
-    "url": "https://www.youtube.com/watch?v=JN3iMTtkdBA",
+  "inercia": {
+    "file": "inercia.opus",
     "start": 0,
-    "duration": 11
-  },
-  "frases miticas de fermin": {
-    "url": "https://www.youtube.com/watch?v=K3TV4WkDj2w",
-    "start": 0,
-    "duration": 17
-  },
-  "que ha pasado": {
-    "url": "https://www.youtube.com/watch?v=k3lCGVWr9q0",
-    "start": 0,
-    "duration": 6
+    "duration": 2
   },
   "mariscos recio": {
-    "url": "https://www.youtube.com/watch?v=YPBCjPamlN8",
+    "file": "mariscos-recio.opus",
     "start": 0,
-    "duration": 25
+    "duration": 2
+  },
+  "giro dramatico": {
+    "file": "giro-dramatico.opus",
+    "start": 0,
+    "duration": 3
+  },
+  "suelo fregado": {
+    "file": "suelo-fregado.opus",
+    "start": 0,
+    "duration": 3
+  },
+  "capitan salami": {
+    "file": "capitan-salami.opus",
+    "start": 0,
+    "duration": 5
+  },
+  "boda interestelar": {
+    "file": "boda-interestelar.opus",
+    "start": 0,
+    "duration": 10
   }
 }

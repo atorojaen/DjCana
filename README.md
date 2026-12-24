@@ -1,6 +1,8 @@
 # DjCana 🎧
 
-Bot de Discord que pone música de YouTube y SoundCloud en tu canal de voz. También entiende enlaces de Spotify: lee el título y el artista y busca la canción en YouTube.
+Bot de Discord que pone música de SoundCloud en tu canal de voz. También entiende enlaces de Spotify: lee el título y el artista y busca la canción en SoundCloud.
+
+> **Versión SoundCloud** (rama `soundcloud`), para servidores desde los que YouTube bloquea las descargas. Muchas canciones oficiales tienen DRM o solo dejan oír 30 segundos, así que a veces suena una versión subida por otra persona (un directo, un remix…). Los audios de `lqsa` de serie son ficheros que hay que dejar en `data/clips/` (no van en el repositorio).
 
 ## Comandos
 
@@ -109,7 +111,7 @@ Mientras no exista `DEPLOY_HOST`, solo se ejecutan las pruebas.
 
 ## Mantenimiento
 
-YouTube cambia a menudo. Si deja de reproducir, lo primero es actualizar `yt-dlp` reconstruyendo sin caché:
+SoundCloud cambia de vez en cuando. Si deja de reproducir, lo primero es actualizar `yt-dlp` reconstruyendo sin caché:
 
 ```bash
 docker compose build --no-cache
@@ -143,4 +145,4 @@ tests/               # Pruebas (pytest)
 
 ## Aviso
 
-Reproducir audio de YouTube con un bot puede incumplir sus condiciones de servicio. Úsalo en servidores privados y bajo tu responsabilidad.
+Reproducir audio de SoundCloud con un bot puede incumplir sus condiciones de servicio. Úsalo en servidores privados y bajo tu responsabilidad.

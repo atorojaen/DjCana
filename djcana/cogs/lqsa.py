@@ -39,9 +39,9 @@ class Lqsa(commands.Cog):
             return
         await ctx.send("La música está en pausa: usa `/resume`." if result == "paused" else track.title)
 
-    @commands.hybrid_command(help="Guarda un audio nuevo a partir de un vídeo")
+    @commands.hybrid_command(help="Guarda un audio nuevo a partir de SoundCloud")
     @app_commands.describe(
-        enlace="Vídeo de YouTube o SoundCloud",
+        enlace="Enlace de SoundCloud",
         inicio="Segundo en el que empieza",
         duracion="Cuántos segundos dura (máximo 30)",
         nombre="Cómo lo quieres llamar",

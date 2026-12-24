@@ -21,7 +21,10 @@ _BITRATE_KBPS = 128
 
 async def ffmpeg_source(url: str, start: float = 0, duration: float | None = None) -> discord.AudioSource:
     # Sin from_probe: con los HLS de YouTube calcula 512 kbps y el audio se rompe en Discord.
-    before = f"{_BEFORE_OPTIONS} -ss {start}" if start else _BEFORE_OPTIONS
+    # Las opciones de reconexión solo existen para direcciones de internet.
+    before = _BEFORE_OPTIONS if url.startswith("http") else ""
+    if start:
+        before = f"{before} -ss {start}"
     options = f"-vn -t {duration}" if duration else "-vn"
     source = Buffered(discord.FFmpegOpusAudio(url, bitrate=_BITRATE_KBPS, before_options=before, options=options))
     await asyncio.to_thread(source.wait_ready)
@@ -181,7 +184,7 @@ class GuildPlayer:
         if self._task is not asyncio.current_task():
             self._task.cancel()
 
-    # Pedir el audio tarda unos segundos (YouTube obliga a esperar), así que el
+    # Pedir el audio tarda unos segundos, así que el
     # de la siguiente canción se pide mientras suena la actual.
     def _prepare_next(self) -> None:
         if self._source is None or not self.queue:

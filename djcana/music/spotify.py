@@ -7,13 +7,13 @@ import spotipy
 from spotipy.cache_handler import MemoryCacheHandler
 from spotipy.oauth2 import SpotifyClientCredentials, SpotifyOauthError
 
-from .track import SourceError, Track
+from .track import SEARCH_PREFIX, SourceError, Track
 
 log = logging.getLogger(__name__)
 
 _NO_PLAYLIST = (
     "Spotify no me deja leer esa playlist (pasa con las suyas, como los Top 50, y con las de otras personas). "
-    "Prueba con una canción, un álbum o una playlist de YouTube."
+    "Prueba con una canción, un álbum o una playlist de SoundCloud."
 )
 
 _LINK = re.compile(r"(?:open\.spotify\.com/(?:intl-[\w-]+/)?|^spotify:)(track|album|playlist)[/:]([A-Za-z0-9]+)")
@@ -30,7 +30,7 @@ def _to_track(item: dict) -> Track:
     name = item["name"]
     artists = ", ".join(artist["name"] for artist in item.get("artists", [])[:2])
     title = f"{name} - {artists}" if artists else name
-    return Track(title=title, query=f"ytsearch1:{title}")
+    return Track(title=title, query=f"{SEARCH_PREFIX}{title}")
 
 
 class SpotifyClient:
