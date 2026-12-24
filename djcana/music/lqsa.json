@@ -1,0 +1,137 @@
+{
+  "presidente": {
+    "file": "presidente.opus",
+    "start": 0,
+    "duration": 6
+  },
+  "ay gregoria": {
+    "file": "ay-gregoria.opus",
+    "start": 0,
+    "duration": 4
+  },
+  "salami filipino": {
+    "file": "salami-filipino.opus",
+    "start": 0,
+    "duration": 10
+  },
+  "una piña": {
+    "file": "una-pina.opus",
+    "start": 0,
+    "duration": 3
+  },
+  "voltios": {
+    "file": "voltios.opus",
+    "start": 0,
+    "duration": 5
+  },
+  "darme cuenta": {
+    "file": "darme-cuenta.opus",
+    "start": 0,
+    "duration": 5
+  },
+  "calienta la perra": {
+    "file": "calienta-la-perra.opus",
+    "start": 0,
+    "duration": 4
+  },
+  "de fiesta": {
+    "file": "de-fiesta.opus",
+    "start": 0,
+    "duration": 2
+  },
+  "mente fria": {
+    "file": "mente-fria.opus",
+    "start": 0,
+    "duration": 2
+  },
+  "sangre fria": {
+    "file": "sangre-fria.opus",
+    "start": 0,
+    "duration": 5
+  },
+  "helicoptero": {
+    "file": "helicoptero.opus",
+    "start": 0,
+    "duration": 6
+  },
+  "leones": {
+    "file": "leones.opus",
+    "start": 0,
+    "duration": 6
+  },
+  "el cajon": {
+    "file": "el-cajon.opus",
+    "start": 0,
+    "duration": 10
+  },
+  "fornicacion": {
+    "file": "fornicacion.opus",
+    "start": 0,
+    "duration": 5
+  },
+  "huevon": {
+    "file": "huevon.opus",
+    "start": 0,
+    "duration": 2
+  },
+  "picaro de playa": {
+    "file": "picaro-de-playa.opus",
+    "start": 0,
+    "duration": 2
+  },
+  "empotrador": {
+    "file": "empotrador.opus",
+    "start": 0,
+    "duration": 20
+  },
+  "socorrista": {
+    "file": "socorrista.opus",
+    "start": 0,
+    "duration": 7
+  },
+  "mayorista": {
+    "file": "mayorista.opus",
+    "start": 0,
+    "duration": 3
+  },
+  "pedalos": {
+    "file": "pedalos.opus",
+    "start": 0,
+    "duration": 9
+  },
+  "fina": {
+    "file": "fina.opus",
+    "start": 0,
+    "duration": 2
+  },
+  "inercia": {
+    "file": "inercia.opus",
+    "start": 0,
+    "duration": 2
+  },
+  "mariscos recio": {
+    "file": "mariscos-recio.opus",
+    "start": 0,
+    "duration": 2
+  },
+  "giro dramatico": {
+    "file": "giro-dramatico.opus",
+    "start": 0,
+    "duration": 3
+  },
+  "suelo fregado": {
+    "file": "suelo-fregado.opus",
+    "start": 0,
+    "duration": 3
+  },
+  "capitan salami": {
+    "file": "capitan-salami.opus",
+    "start": 0,
+    "duration": 5
+  },
+  "boda interestelar": {
+    "file": "boda-interestelar.opus",
+    "start": 0,
+    "duration": 10
+  }
+}

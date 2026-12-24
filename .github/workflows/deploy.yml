@@ -1,0 +1,59 @@
+name: Pruebas y despliegue
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest
+
+  deploy:
+    needs: test
+    # Solo desde main y cuando el servidor está configurado.
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.DEPLOY_HOST != ''
+    runs-on: ubuntu-latest
+    concurrency: deploy
+    env:
+      HOST: ${{ vars.DEPLOY_HOST }}
+      DEPLOY_USER: ${{ vars.DEPLOY_USER }}
+      PORT: ${{ vars.DEPLOY_PORT || '22' }}
+      DIR: ${{ vars.DEPLOY_PATH || 'djcana' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Preparar SSH
+        env:
+          KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/deploy
+          chmod 600 ~/.ssh/deploy
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Copiar el código
+        # El .env vive en el servidor y no se toca.
+        run: |
+          rsync -az --delete --relative -e "ssh -i ~/.ssh/deploy -p $PORT" \
+            --exclude '__pycache__' \
+            Dockerfile docker-compose.yml .dockerignore requirements.txt djcana \
+            "$DEPLOY_USER@$HOST:$DIR/"
+
+      - name: Reiniciar el bot
+        run: |
+          ssh -i ~/.ssh/deploy -p "$PORT" "$DEPLOY_USER@$HOST" \
+            "cd '$DIR' && docker compose up -d --build && sleep 20 && docker compose ps --status running --services | grep -qx djcana"
